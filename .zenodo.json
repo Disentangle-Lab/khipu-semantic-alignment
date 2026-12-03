@@ -50,6 +50,11 @@
       "identifier": "10.26188/25661322",
       "relation": "references",
       "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.3390/heritage6030124",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ]
 }
