@@ -15,7 +15,22 @@ import hashlib
 import json
 import pathlib
 import numpy as np
-from scipy.stats import spearmanr
+
+try:
+    from scipy.stats import spearmanr as _scipy_spearmanr
+except ImportError:
+    _scipy_spearmanr = None
+
+
+def _spearman_rho(a: np.ndarray, b: np.ndarray) -> float:
+    if _scipy_spearmanr is not None:
+        return float(_scipy_spearmanr(a, b).statistic)
+    ra = np.argsort(np.argsort(a)).astype(float)
+    rb = np.argsort(np.argsort(b)).astype(float)
+    ra -= ra.mean()
+    rb -= rb.mean()
+    denom = np.sqrt((ra * ra).sum() * (rb * rb).sum())
+    return float((ra * rb).sum() / denom) if denom > 0 else float("nan")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
@@ -84,7 +99,7 @@ def build_data() -> dict:
         if "Part3_setsum" in r["check"]:
             a = np.array(ast.literal_eval(r["part2_vals"]), dtype=float)
             b = np.array(ast.literal_eval(r["comparison_vals"]), dtype=float)
-            row["spearman_rho"] = round(float(spearmanr(a, b).statistic), 3)
+            row["spearman_rho"] = round(_spearman_rho(a, b), 3)
             row["sum_rel_err_pct"] = round(float((a.sum() - b.sum()) / b.sum() * 100.0), 1)
             row["mean_abs_rel_err_pct"] = round(float(np.mean(np.abs(a - b) / b) * 100.0), 1)
             row["is_internal"] = True
@@ -146,9 +161,25 @@ def build_data() -> dict:
             "pct_nz": round(100.0 * nz_exact / len(nz_cells), 1),
         }
 
+    # Exact Slot 4 statistics for Part 1 (to prevent cherry-picking reading)
+    s4_p1 = [c for c in part1 if c["s"] == 4]
+    s4_g1_6 = [c for c in s4_p1 if 1 <= c["g"] <= 6]
+    s4_g1_6_pos10_20 = sum(1 for c in s4_g1_6 if 10 <= c["d"] <= 20)
+    s4_g7_21 = [c for c in s4_p1 if c["g"] >= 7]
+    s4_g7_21_exact = sum(1 for c in s4_g7_21 if c["ex"] == 1)
+    s4_g7_21_diff = len(s4_g7_21) - s4_g7_21_exact
+
     return {
         "checksums": checksums,
         "summary": {"part1": summarize(part1), "part3": summarize(part3)},
+        "slot4_stats": {
+            "total": len(s4_p1),
+            "g1_6_total": len(s4_g1_6),
+            "g1_6_shift": s4_g1_6_pos10_20,
+            "g7_21_total": len(s4_g7_21),
+            "g7_21_exact": s4_g7_21_exact,
+            "g7_21_diff": s4_g7_21_diff,
+        },
         "part1": part1,
         "part3": part3,
         "spacers": {"part1": p1_spacers, "part3": p3_spacers},
@@ -160,6 +191,7 @@ def build_data() -> dict:
 def render_html(data: dict) -> str:
     s1 = data["summary"]["part1"]
     s3 = data["summary"]["part3"]
+    s4 = data["slot4_stats"]
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -743,6 +775,128 @@ def render_html(data: dict) -> str:
     word-break: break-all;
   }}
   .hidden {{ display: none !important; }}
+  /* Glossary tooltips */
+  .gloss {{
+    border-bottom: 1.5px dotted var(--accent);
+    cursor: help;
+    position: relative;
+    font-weight: 600;
+    color: var(--ink);
+  }}
+  .gloss:hover::after, .gloss:focus::after {{
+    content: attr(data-tip);
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 6px);
+    z-index: 40;
+    width: max-content;
+    max-width: 310px;
+    background: #1b2228;
+    color: #f8f6f1;
+    font-family: var(--sans);
+    font-size: 11.8px;
+    font-weight: 400;
+    line-height: 1.45;
+    padding: 8px 10px;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    pointer-events: none;
+    white-space: normal;
+  }}
+  /* Collapsible How to read */
+  details.how-to {{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 14px;
+    margin-bottom: 12px;
+    font-size: 12.8px;
+    color: var(--muted);
+  }}
+  details.how-to summary {{
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--accent);
+    list-style: none;
+  }}
+  details.how-to summary::before {{ content: "▸ "; }}
+  details.how-to[open] summary::before {{ content: "▾ "; }}
+  details.how-to ol {{ margin: 8px 0 2px; padding-left: 20px; }}
+  details.how-to li {{ margin: 3px 0; }}
+  /* Limitations & provenance */
+  .limit-line {{
+    background: #fdf2f2;
+    border: 1px solid #e6b4b0;
+    border-left: 4px solid #9b2c2c;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-size: 12.6px;
+    color: #5c1919;
+    margin-bottom: 12px;
+  }}
+  .prov-strip {{
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.2px;
+    color: var(--muted);
+    margin-top: 10px;
+  }}
+  .prov-strip a, .card a.id-link {{
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }}
+  .prov-strip a:hover, .card a.id-link:hover {{ text-decoration: underline; }}
+  /* Accessibility symbol badge */
+  .sym-badge {{
+    display: inline-block;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 10.5px;
+    margin-right: 3px;
+    opacity: 0.9;
+  }}
+  /* Action buttons */
+  .action-bar {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+  }}
+  .act-btn {{
+    padding: 5px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }}
+  .act-btn:hover {{
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }}
+  .toast {{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1b2228;
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }}
+  .toast.show {{ opacity: 1; }}
   footer {{
     margin-top: 24px;
     font-size: 12.3px;
@@ -757,50 +911,82 @@ def render_html(data: dict) -> str:
 <div class="wrap">
   <header>
     <div class="eyebrow">
-      <span class="pill">Phase 2C · Exploratory Analysis</span>
+      <span class="pill">Exploratory Pair Discovery (Phase 2C of khipu-semantic-alignment)</span>
       <span class="pill warn">Putative Links — Pending Museum Verification</span>
+      <span class="pill" style="background:#f3f0e8;color:#3d382f;border-color:#d4cbb8;">538 of ~186k pairs · p &lt; 1/(N+1) (≈ 1e-4, N=10,000; no sweep-wide MC correction)</span>
     </div>
     <h1>Putative Berlin Split-Ledger Khipu Triptych &amp; Reversed Physical Duplicate</h1>
     <p class="subtitle">
-      Interactive cell-by-cell explorer for the descriptive <code>611 × 611</code> rare-number sweep of OKR v2.1.0
-      (<code>538</code> pre-filtered pairs from ~186k possible pairs). Inspect aligned cells, unaligned structural spacers,
-      non-zero match rates, fiber color-code contrasts, and physical cord-length forensics across <strong>Khipu A</strong>
-      (<code>VA 42518</code>), <strong>Khipu B</strong> (<code>VA 63038 b</code>), <strong>Khipu C</strong> (<code>VA 63038(B)</code>),
-      and the putative reversed duplicate <strong>KH0121 ↔ KH0473</strong>.
+      Interactive cell-by-cell explorer for the descriptive <code>611 × 611</code>
+      <span class="gloss" tabindex="0" data-tip="A corpus-wide screen across all 611×610/2 ≈ 186,000 khipu pairs filtering for shared rare numeric values (≥5 distinct rare values and rare Dice ≥ 0.25 or ≥10 rare matches), yielding 538 candidate pairs.">rare-number sweep</span>
+      of <a class="id-link" href="https://doi.org/10.5281/zenodo.18025748" target="_blank" rel="noopener">OKR v2.1.0</a>
+      (<strong>538 of ~186k pairs</strong>; post-selection cell-shuffling <code>p &lt; 1/(N+1) ≈ 1e-4</code> with <code>N = 10,000</code>, <em>uncorrected for sweep-wide multiple comparisons</em>).
+      Inspect aligned cells, unaligned structural
+      <span class="gloss" tabindex="0" data-tip="An unknotted (value = 0) pendant cord inserted systematically at a fixed slot inside each 6-cord group (Slot 3 in Khipu B; Slot 4 in Khipu C). Excluded from aligned-cell denominators.">0-spacers</span>,
+      non-zero match rates, fiber color-code contrasts, and physical cord-length forensics across
+      <strong>Khipu A</strong> (<a class="id-link" href="https://id.smb.museum/object/39375/khipu" target="_blank" rel="noopener">VA 42518</a>),
+      <strong>Khipu B</strong> (<a class="id-link" href="https://id.smb.museum/object/59146/khipu" target="_blank" rel="noopener">VA 63038(B)</a>),
+      <strong>Khipu C</strong> (<a class="id-link" href="https://id.smb.museum/object/59146/khipu" target="_blank" rel="noopener">VA 63038(A)</a>),
+      and <strong>KH0121 ↔ KH0473</strong>.
     </p>
-    <div class="meta-links">
+    <div class="prov-strip">
+      <strong>Transcription provenance (OKR v2.1.0, <a href="https://doi.org/10.5281/zenodo.18025748" target="_blank" rel="noopener">DOI 10.5281/zenodo.18025748</a>):</strong>
+      <strong>Khipu A</strong> (<a href="https://www.khipufieldguide.com/catalog/KH0192.html" target="_blank" rel="noopener">KH0192</a> / <code>AS175</code> / <code>UR1175</code>) recorded by <em>Marcia &amp; Robert Ascher</em> (Ethnologisches Museum Berlin, <a href="https://id.smb.museum/object/39375/khipu" target="_blank" rel="noopener">VA 42518</a>);
+      <strong>Khipu B</strong> (<a href="https://www.khipufieldguide.com/catalog/KH0470.html" target="_blank" rel="noopener">KH0470</a> / <code>UR233</code>) &amp; <strong>Khipu C</strong> (<a href="https://www.khipufieldguide.com/catalog/KH0469.html" target="_blank" rel="noopener">KH0469</a> / <code>UR232</code>) recorded by <em>Gary Urton</em> (Ethnologisches Museum Berlin, lot <a href="https://id.smb.museum/object/59146/khipu" target="_blank" rel="noopener">VA 63038</a>).
+      Because A vs. B/C come from different catalogers, transcription conventions (knot-tier spacing, implicit zeros, color taxonomy) are an explicit alternative hypothesis for small discrepancies.
+    </div>
+    <div class="meta-links" style="margin-top:10px;">
       <span><strong>Author:</strong> Maria Contreras (Disentangle Lab)</span>
       <a href="https://orcid.org/0009-0003-0749-4971" target="_blank" rel="noopener">ORCID 0009-0003-0749-4971</a>
       <a href="https://doi.org/10.5281/zenodo.24610674" target="_blank" rel="noopener">Zenodo Concept DOI 10.5281/zenodo.24610674</a>
-      <a href="https://github.com/Disentangle-Lab/khipu-semantic-alignment/releases/tag/v1.0.1" target="_blank" rel="noopener">GitHub Release v1.0.1</a>
+      <a href="https://github.com/Disentangle-Lab/khipu-semantic-alignment/releases/tag/v1.0.3" target="_blank" rel="noopener">GitHub Release v1.0.3</a>
+      <a href="https://github.com/khipulab/open-khipu-repository" target="_blank" rel="noopener">OKR GitHub</a>
+    </div>
+    <div class="action-bar">
+      <button class="act-btn" id="btnExportCsv" title="Download visible tab data as CSV">⬇ Export CSV (visible view)</button>
+      <button class="act-btn" id="btnExportSvg" title="Download visible matrix/table as vector SVG">⬇ Export SVG (visible view)</button>
+      <button class="act-btn" id="btnCiteView" title="Copy formatted citation with DOI, version, and permalink">📋 Cite this view</button>
     </div>
   </header>
 
+  <div class="limit-line">
+    <strong>Limitations:</strong> Numerical correspondence alone does <strong>not</strong> prove copying direction (A→B/C vs. B/C→A vs. shared third source), shared archaeological provenance (Pachacámac vs. Huacho), or administrative function; physical inspection at the <strong>Ethnologisches Museum Berlin</strong> is required to confirm all claims.
+  </div>
+
+  <details class="how-to">
+    <summary>How to read this viewer (3-line guide)</summary>
+    <ol>
+      <li><strong>Pick a tab</strong> to inspect Part 1 (<code>KH0192 ↔ KH0470</code>), Part 3 (<code>KH0192 ↔ KH0469</code>), the internal summary bridge (Part 2), or the reversed duplicate (<code>KH0121 ↔ KH0473</code>).</li>
+      <li><strong>Read each cell</strong> by symbol and color: <code>=</code> exact non-zero match, <code>0=</code> zero match, <code>Δ</code> small shift (1–10), <code>≠</code> larger shift (&gt;10); hatched columns mark unaligned <code>0-spacers</code> excluded from denominators.</li>
+      <li><strong>Hover or click any cell</strong> to open full cord-level forensics (OKR ordinals, values, fiber colors, lengths, subsidiaries) in the right-hand panel, or use <em>Export CSV/SVG</em> above.</li>
+    </ol>
+  </details>
+
   <section class="arch" aria-label="Three-piece putative ledger overview">
     <div class="card">
-      <h3>Khipu A · Longer 45-Group Ledger <span class="tag">KH0192 / VA 42518</span></h3>
-      <p>Cataloged as <strong>Pachacámac</strong> (<code>AS175 / UR1175</code>). 45 five-cord groups: <strong>Part 1</strong> (G1–21, 104 cords; G1 S1 absent), <strong>Part 2</strong> (G22–24, 15 cords), <strong>Part 3</strong> (G25–45, 105 cords).</p>
+      <h3>Khipu A · Longer 45-Group Ledger <span class="tag"><a class="id-link" href="https://www.khipufieldguide.com/catalog/KH0192.html" target="_blank" rel="noopener">KH0192</a> / <a class="id-link" href="https://id.smb.museum/object/39375/khipu" target="_blank" rel="noopener">VA 42518</a></span></h3>
+      <p>Cataloged as <strong>Pachacámac</strong> (<code>AS175 / UR1175</code>, Ascher). 45 five-cord groups: <strong>Part 1</strong> (G1–21, 104 cords; G1 S1 absent), <strong>Part 2</strong> (G22–24, 15 cords), <strong>Part 3</strong> (G25–45, 105 cords).</p>
       <div class="stat-row">
         <span class="stat-chip">k = 5</span>
         <span class="stat-chip">Med len: 65.0 cm</span>
-        <span class="stat-chip">114 subsidiaries</span>
+        <span class="stat-chip">114 subsidiaries (100% on S1–S2)</span>
       </div>
     </div>
     <div class="card">
-      <h3>Khipu B · Shorter Part 1 Match <span class="tag">KH0470 / VA 63038 b</span></h3>
-      <p>Cataloged as <strong>Huacho</strong> (<code>UR233</code>). 126 pendants = 104 aligned + <code>p1</code> unaligned + 21 zero spacers. <strong>Sweep Rank #1 / 538</strong> (36 exact rare matches vs. max background 8).</p>
+      <h3>Khipu B · Shorter Part 1 Match <span class="tag"><a class="id-link" href="https://www.khipufieldguide.com/catalog/KH0470.html" target="_blank" rel="noopener">KH0470</a> / <a class="id-link" href="https://id.smb.museum/object/59146/khipu" target="_blank" rel="noopener">VA 63038(B)</a></span></h3>
+      <p>Cataloged as <strong>Huacho</strong> (<code>UR233</code>, Urton). 126 pendants = 104 aligned + <code>p1</code> unaligned + 21 <span class="gloss" tabindex="0" data-tip="21 unknotted Slot-3 cords (p3, p9, ..., p123) inserted between Slots 2 and 3. Excluded from the 104-cell aligned denominator.">0-spacers</span>. <strong>Sweep Rank #1 / 538</strong> (of ~186k pairs; 36 exact rare matches vs. max background 8).</p>
       <div class="stat-row">
-        <span class="stat-chip strong">Non-zero: {s1['nz_exact']}/{s1['nz_total']} ({s1['pct_nz']}%)</span>
-        <span class="stat-chip">All: {s1['exact_all']}/{s1['total']} ({s1['pct_all']}%, incl. {s1['zero_exact']} 0=0)</span>
+        <span class="stat-chip strong gloss" tabindex="0" data-tip="Denominator = {s1['nz_total']} aligned cells where at least one khipu is non-zero (excludes {s1['zero_exact']} exact 0=0 cells, 1 unaligned cord p1, and 21 structural 0-spacers).">Non-zero: {s1['nz_exact']}/{s1['nz_total']} ({s1['pct_nz']}%)</span>
+        <span class="stat-chip gloss" tabindex="0" data-tip="Denominator = {s1['total']} aligned data cells (126 total pendants minus 1 unaligned cord p1 minus 21 structural 0-spacers). Includes {s1['zero_exact']} exact 0=0 cells.">All aligned: {s1['exact_all']}/{s1['total']} ({s1['pct_all']}%, incl. {s1['zero_exact']} 0=0)</span>
         <span class="stat-chip">r = 0.9823 · Med 40.0 cm</span>
       </div>
     </div>
     <div class="card">
-      <h3>Khipu C · Shorter Part 3 Match <span class="tag">KH0469 / VA 63038(B)</span></h3>
-      <p>Cataloged as <strong>Huacho</strong> (<code>UR232</code>). 125 pendants = 105 aligned + 20 zero spacers. Surfaced via targeted inspection of Berlin lot <code>VA 63038</code> (outside ±10 sweep lag).</p>
+      <h3>Khipu C · Shorter Part 3 Match <span class="tag"><a class="id-link" href="https://www.khipufieldguide.com/catalog/KH0469.html" target="_blank" rel="noopener">KH0469</a> / <a class="id-link" href="https://id.smb.museum/object/59146/khipu" target="_blank" rel="noopener">VA 63038(A)</a></span></h3>
+      <p>Cataloged as <strong>Huacho</strong> (<code>UR232</code>, Urton; formerly <code>VA 63038(B)</code> in 2024 KFG). 125 pendants = 105 aligned + 20 <span class="gloss" tabindex="0" data-tip="20 unknotted KB:MB/KB:AB Slot-4 divider cords (19/21 broken, 2 intact unknotted) inserted between Slots 3 and 4. Excluded from the 105-cell aligned denominator.">0-spacers</span>. Surfaced via targeted inspection of lot <code>VA 63038</code> (outside ±10 <span class="gloss" tabindex="0" data-tip="Maximum positional offset (±10 cords) tested during the automated corpus-wide pair sweep. Part 3 starts at cord ~120 of KH0192, beyond ±10 lag.">sweep lag</span>).</p>
       <div class="stat-row">
-        <span class="stat-chip strong">Non-zero: {s3['nz_exact']}/{s3['nz_total']} ({s3['pct_nz']}%)</span>
-        <span class="stat-chip">All: {s3['exact_all']}/{s3['total']} ({s3['pct_all']}%, incl. {s3['zero_exact']} 0=0)</span>
+        <span class="stat-chip strong gloss" tabindex="0" data-tip="Denominator = {s3['nz_total']} aligned cells where at least one khipu is non-zero (excludes {s3['zero_exact']} exact 0=0 cells and 20 structural 0-spacers).">Non-zero: {s3['nz_exact']}/{s3['nz_total']} ({s3['pct_nz']}%)</span>
+        <span class="stat-chip gloss" tabindex="0" data-tip="Denominator = {s3['total']} aligned data cells (125 total pendants minus 20 structural 0-spacers). Includes {s3['zero_exact']} exact 0=0 cells.">All aligned: {s3['exact_all']}/{s3['total']} ({s3['pct_all']}%, incl. {s3['zero_exact']} 0=0)</span>
         <span class="stat-chip">r = 0.9446 · Med 51.5 cm</span>
       </div>
     </div>
@@ -847,8 +1033,10 @@ def render_html(data: dict) -> str:
       </div>
 
       <div id="patternCallout" class="callout pattern">
-        <strong>Structured discrepancy in Part 1, Slot 4 (Groups 1–6):</strong> Rather than random noise, Khipu B exceeds Khipu A by a systematic <code>+10</code> to <code>+20</code> increment across the first six groups
-        (<code>100→110</code> in G1, G2, G4, G5; <code>100→120</code> in G3; <code>58→70</code> in G6), then switches to exact parity in G7–G19 (except <code>10→100</code> in G20). Click <em>Highlight Slot 4 G1–G6</em> to isolate this block.
+        <strong>Slot 4 accounting ({s4['g1_6_shift']} of {s4['g1_6_total']} cells in G1–G6 follow +10/+20; {s4['g7_21_exact']} of {s4['g7_21_total']} in G7–G21 are exact):</strong>
+        In Part 1, Slot 4 ({s4['total']} total cells), Khipu B exceeds Khipu A by <code>+10</code> to <code>+20</code> across all <strong>{s4['g1_6_shift']}/{s4['g1_6_total']}</strong> groups in G1–G6
+        (<code>100→110</code> in G1, G2, G4, G5; <code>100→120</code> in G3; <code>58→70</code> in G6), while <strong>{s4['g7_21_exact']}/{s4['g7_21_total']}</strong> remaining cells in G7–G21 are exact matches (<code>Δ = 0</code>; the sole exception is G20: <code>10→100</code>).
+        <em>Alternative hypothesis:</em> because Khipu A was transcribed by Ascher (<code>AS175</code>) and Khipu B by Urton (<code>UR233</code>), a systematic decade/single-knot transcription convention difference cannot be ruled out without physical inspection.
       </div>
 
       <div id="colorCallout" class="callout color-note hidden">
@@ -857,10 +1045,10 @@ def render_html(data: dict) -> str:
       </div>
 
       <div class="legend">
-        <span class="leg-item"><span class="swatch" style="background:var(--exact-bg);border-color:var(--exact-bd);"></span>Non-zero exact</span>
-        <span class="leg-item"><span class="swatch" style="background:var(--zero-bg);border-color:var(--zero-bd);"></span>Zero exact (0 = 0)</span>
-        <span class="leg-item"><span class="swatch" style="background:var(--near-bg);border-color:var(--near-bd);"></span>Small shift (1 ≤ |Δ| ≤ 10)</span>
-        <span class="leg-item"><span class="swatch" style="background:var(--far-bg);border-color:var(--far-bd);"></span>Larger shift (|Δ| &gt; 10)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--exact-bg);border-color:var(--exact-bd);"></span><strong>=</strong> Non-zero exact</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--zero-bg);border-color:var(--zero-bd);"></span><strong>0=</strong> Zero exact (0 = 0)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--near-bg);border-color:var(--near-bd);"></span><strong>Δ</strong> Small shift (1 ≤ |Δ| ≤ 10)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--far-bg);border-color:var(--far-bd);"></span><strong>≠</strong> Larger shift (|Δ| &gt; 10)</span>
         <span class="leg-item"><span class="swatch unaligned-sw"></span>Unaligned cord / 0-spacer (excluded from denominator)</span>
       </div>
 
@@ -874,7 +1062,7 @@ def render_html(data: dict) -> str:
       <p id="inspHint" style="color:var(--muted);font-size:12.8px;">Hover, click, or press Enter/Space on any aligned cell to inspect cord ordinals, values, fiber colors, physical cord lengths, and subsidiary counts.</p>
       <div id="inspBody" class="hidden"></div>
       <div class="note-box">
-        <strong>Methodological note:</strong> Cell-shuffling <code>p ≤ 1e-4</code> values (<code>N_perm = 10,000</code>) are <em>conditional post-selection permutations</em> uncorrected for the ~186k-pair corpus sweep. Denominators reflect aligned data cords only; unaligned cords and structural 0-spacers are shown explicitly in the hatched cells.
+        <strong>Methodological note:</strong> Cell-shuffling <code>p &lt; 1/(N+1)</code> (<code>≈ 1e-4</code> with <code>N = 10,000</code> permutations) are <em>conditional post-selection permutations</em> from <strong>538 of ~186k pairs</strong>, <strong>uncorrected for sweep-wide multiple comparisons</strong>. Denominators reflect aligned data cords only; unaligned cords and structural 0-spacers are shown explicitly in the hatched cells.
       </div>
     </aside>
   </section>
@@ -938,10 +1126,12 @@ def render_html(data: dict) -> str:
   <footer>
     Data derived from the Open Khipu Repository (OKR v2.1.0, <a href="https://doi.org/10.5281/zenodo.18025748" target="_blank" rel="noopener">DOI 10.5281/zenodo.18025748</a>)
     and Khipu Field Guide Excel workbooks (pinned commit <code>167b8df</code>) ·
+    Literature cross-check: K. Thompson <em>Khipu Bibliography</em> (<a href="https://doi.org/10.26188/25661322" target="_blank" rel="noopener">DOI 10.26188/25661322</a>) ·
     Code MIT, Derived Visuals CC-BY-4.0 ·
-    <a href="https://github.com/Disentangle-Lab/khipu-semantic-alignment/releases/tag/v1.0.1" target="_blank" rel="noopener">Disentangle-Lab/khipu-semantic-alignment (v1.0.1)</a>
+    <a href="https://github.com/Disentangle-Lab/khipu-semantic-alignment/releases/tag/v1.0.3" target="_blank" rel="noopener">Disentangle-Lab/khipu-semantic-alignment (v1.0.3)</a>
   </footer>
 </div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 const DATA = {json.dumps(data, separators=(",", ":"))};
@@ -995,30 +1185,36 @@ function passesFilter(c) {{
   return true;
 }}
 
+function cellSym(c) {{
+  if (c.ex === 1) return c.av === 0 ? "0=" : "=";
+  return Math.abs(c.d) <= 10 ? "Δ" : "≠";
+}}
+
 function cellHtml(c) {{
+  const sym = `<span class="sym-badge" aria-hidden="true">${{cellSym(c)}}</span>`;
   if (activeMode === "values") {{
-    if (c.ex === 1) return `<span class="c-main">${{c.av}}</span><span class="c-sub">exact (= ${{c.bv}})</span>`;
+    if (c.ex === 1) return `<span class="c-main">${{sym}}${{c.av}}</span><span class="c-sub">exact (= ${{c.bv}})</span>`;
     const sign = c.d > 0 ? `+${{c.d}}` : `${{c.d}}`;
-    return `<span class="c-main">${{c.av}} ↔ ${{c.bv}}</span><span class="c-sub">Δ ${{sign}}</span>`;
+    return `<span class="c-main">${{sym}}${{c.av}} ↔ ${{c.bv}}</span><span class="c-sub">Δ ${{sign}}</span>`;
   }}
   if (activeMode === "diff") {{
-    if (c.ex === 1) return `<span class="c-main">0</span><span class="c-sub">val=${{c.av}}</span>`;
+    if (c.ex === 1) return `<span class="c-main">${{sym}}0</span><span class="c-sub">val=${{c.av}}</span>`;
     const sign = c.d > 0 ? `+${{c.d}}` : `${{c.d}}`;
-    return `<span class="c-main">${{sign}}</span><span class="c-sub">${{c.av}} ↔ ${{c.bv}}</span>`;
+    return `<span class="c-main">${{sym}}${{sign}}</span><span class="c-sub">${{c.av}} ↔ ${{c.bv}}</span>`;
   }}
   if (activeMode === "lengths") {{
     const al = c.al !== null ? c.al.toFixed(1) : "—";
     const bl = c.bl !== null ? c.bl.toFixed(1) : "—";
     const dl = (c.al !== null && c.bl !== null) ? (c.bl - c.al).toFixed(1) : "—";
-    return `<span class="c-main">${{al}} / ${{bl}}</span><span class="c-sub">cm (Δ ${{dl}})</span>`;
+    return `<span class="c-main">${{sym}}${{al}} / ${{bl}}</span><span class="c-sub">cm (Δ ${{dl}})</span>`;
   }}
   if (activeMode === "colors") {{
     const acShort = c.ac.length > 8 ? c.ac.slice(0, 8) + "…" : c.ac;
     const bcShort = c.bc.length > 8 ? c.bc.slice(0, 8) + "…" : c.bc;
-    return `<span class="c-main"><span class="fiber-dot" style="background:${{primarySwatch(c.ac)}}"></span>${{acShort}}</span><span class="c-sub"><span class="fiber-dot" style="background:${{primarySwatch(c.bc)}}"></span>${{bcShort}}</span>`;
+    return `<span class="c-main">${{sym}}<span class="fiber-dot" style="background:${{primarySwatch(c.ac)}}"></span>${{acShort}}</span><span class="c-sub"><span class="fiber-dot" style="background:${{primarySwatch(c.bc)}}"></span>${{bcShort}}</span>`;
   }}
   if (activeMode === "subs") {{
-    return `<span class="c-main">${{c.as}} / ${{c.bs}}</span><span class="c-sub">A / ${{activeTab === "part1" ? "B" : "C"}} subs</span>`;
+    return `<span class="c-main">${{sym}}${{c.as}} / ${{c.bs}}</span><span class="c-sub">A / ${{activeTab === "part1" ? "B" : "C"}} subs</span>`;
   }}
   return "";
 }}
@@ -1337,7 +1533,127 @@ document.getElementById("toggleSlot4Pattern").addEventListener("click", (e) => {
   renderMatrix();
 }});
 
-renderMatrix();
+function showToast(msg) {{
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}}
+
+function downloadBlob(filename, content, mime) {{
+  const blob = new Blob([content], {{ type: mime }});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}}
+
+function exportVisibleCsv() {{
+  let csv = "";
+  let fname = `berlin_${{activeTab}}.csv`;
+  if (activeTab === "part1" || activeTab === "part3") {{
+    const hdr = ["triptych_half","group_idx","slot_idx","khipuA_pnum","khipuA_val","khipuA_col","khipuA_len_cm","khipuA_subs","copy_pnum","copy_val","copy_col","copy_len_cm","copy_subs","diff","exact_match"];
+    csv = hdr.join(",") + "\\n" + DATA[activeTab].map(c =>
+      [c.half,c.g,c.s,c.ap,c.av,`"${{c.ac}}"`,c.al??"",c.as,c.bp,c.bv,`"${{c.bc}}"`,c.bl??"",c.bs,c.d,c.ex].join(",")
+    ).join("\\n");
+  }} else if (activeTab === "part2") {{
+    const hdr = ["check","target_khipu","part2_vals","comparison_vals","exact_matches","n_cells","pearson_r","spearman_rho"];
+    csv = hdr.join(",") + "\\n" + DATA.part2.map(r =>
+      [`"${{r.check}}"`,`"${{r.target_khipu}}"`,`"${{r.part2_vals}}"`,`"${{r.comparison_vals}}"`,r.exact_matches,r.n_cells,r.pearson_r,r.spearman_rho??""].join(",")
+    ).join("\\n");
+  }} else {{
+    const hdr = ["aligned_idx","kh0121_ord","kh0121_val","kh0121_len_cm","kh0473_ord_rev","kh0473_val_rev","kh0473_len_cm_rev","val_exact","len_abs_diff_cm","unaligned"];
+    csv = hdr.join(",") + "\\n" + DATA.revdup.map(r =>
+      [r.idx??"",r.o1??"",r.v1??"",r.l1??"",r.o2??"",r.v2??"",r.l2??"",r.ex,r.dl??"",r.unaligned?1:0].join(",")
+    ).join("\\n");
+  }}
+  downloadBlob(fname, csv, "text/csv;charset=utf-8");
+  showToast(`Exported ${{fname}}`);
+}}
+
+function exportVisibleSvg() {{
+  if (activeTab === "part1" || activeTab === "part3") {{
+    const rows = DATA[activeTab];
+    const byKey = new Map();
+    rows.forEach(c => byKey.set(`${{c.g}}-${{c.s}}`, c));
+    const cellW = 128, cellH = 34, hdrW = 88, topH = 56;
+    const cols = 5, nGroups = 21;
+    const W = hdrW + cols * cellW + 24;
+    const H = topH + nGroups * cellH + 36;
+    const title = activeTab === "part1" ? "Berlin Triptych Part 1: KH0192 (VA 42518) vs KH0470 (VA 63038(B))" : "Berlin Triptych Part 3: KH0192 (VA 42518) vs KH0469 (VA 63038(A))";
+    const fillMap = {{ exact: "#dff2ec", "exact-zero": "#eef2f3", near: "#fff3da", far: "#fde4e1" }};
+    const strokeMap = {{ exact: "#6ab5a4", "exact-zero": "#c2ccd0", near: "#e0a742", far: "#d6685b" }};
+    let parts = [`<svg xmlns="http://www.w3.org/2000/svg" width="${{W}}" height="${{H}}" viewBox="0 0 ${{W}} ${{H}}" font-family="Inter,Arial,sans-serif">`,
+      `<rect width="${{W}}" height="${{H}}" fill="#faf8f4"/>`,
+      `<text x="14" y="24" font-size="13" font-weight="700" fill="#1e2328">${{title}} (mode: ${{activeMode}})</text>`,
+      `<text x="14" y="40" font-size="10" fill="#555e67">Disentangle Lab · DOI 10.5281/zenodo.24610674 (v1.0.3) · OKR v2.1.0</text>`];
+    for (let s = 1; s <= 5; s++) {{
+      parts.push(`<text x="${{hdrW + (s-1)*cellW + cellW/2}}" y="${{topH-6}}" font-size="11" font-weight="700" text-anchor="middle" fill="#555e67">Slot ${{s}}</text>`);
+    }}
+    for (let g = 1; g <= nGroups; g++) {{
+      const y = topH + (g - 1) * cellH;
+      const glbl = activeTab === "part1" ? `G${{g}}` : `A:G${{g+24}}/#${{g}}`;
+      parts.push(`<text x="${{hdrW - 8}}" y="${{y + 21}}" font-size="10.5" font-weight="700" text-anchor="end" fill="#555e67">${{glbl}}</text>`);
+      for (let s = 1; s <= 5; s++) {{
+        const x = hdrW + (s - 1) * cellW;
+        const c = byKey.get(`${{g}}-${{s}}`);
+        if (!c) {{
+          parts.push(`<rect x="${{x+2}}" y="${{y+2}}" width="${{cellW-4}}" height="${{cellH-4}}" rx="5" fill="#eeeae0" stroke="#c8c0b0" stroke-dasharray="3,2"/>`);
+          parts.push(`<text x="${{x+cellW/2}}" y="${{y+21}}" font-size="10" text-anchor="middle" fill="#6b6356">Unaligned</text>`);
+        }} else {{
+          const cls = cellClass(c);
+          const sym = cellSym(c);
+          const txt = c.ex === 1 ? `${{sym}} ${{c.av}}` : `${{sym}} ${{c.av}}→${{c.bv}} (${{c.d>0?"+"+c.d:c.d}})`;
+          parts.push(`<rect x="${{x+2}}" y="${{y+2}}" width="${{cellW-4}}" height="${{cellH-4}}" rx="5" fill="${{fillMap[cls]}}" stroke="${{strokeMap[cls]}}"/>`);
+          parts.push(`<text x="${{x+cellW/2}}" y="${{y+21}}" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1e2328">${{txt}}</text>`);
+        }}
+      }}
+    }}
+    parts.push(`</svg>`);
+    downloadBlob(`berlin_${{activeTab}}_${{activeMode}}.svg`, parts.join("\\n"), "image/svg+xml;charset=utf-8");
+    showToast(`Exported berlin_${{activeTab}}_${{activeMode}}.svg`);
+  }} else {{
+    showToast("Switch to Part 1 or Part 3 to export the alignment matrix as SVG (CSV works on all tabs).");
+  }}
+}}
+
+function citeCurrentView() {{
+  const url = new URL(window.location.href);
+  url.searchParams.set("tab", activeTab);
+  url.searchParams.set("mode", activeMode);
+  window.history.replaceState(null, "", url.toString());
+  const cite = `Contreras, M. (2026). Putative Berlin Split-Ledger Khipu Triptych — Interactive Cell Viewer (v1.0.3, view: ${{activeTab}}/${{activeMode}}). Disentangle Lab. Zenodo Concept DOI: https://doi.org/10.5281/zenodo.24610674 (v1.0.3: https://doi.org/10.5281/zenodo.24766102). Permalink: ${{url.toString()}}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {{
+    navigator.clipboard.writeText(cite).then(() => showToast("Citation copied to clipboard!"));
+  }} else {{
+    window.prompt("Copy citation:", cite);
+  }}
+}}
+
+document.getElementById("btnExportCsv").addEventListener("click", exportVisibleCsv);
+document.getElementById("btnExportSvg").addEventListener("click", exportVisibleSvg);
+document.getElementById("btnCiteView").addEventListener("click", citeCurrentView);
+
+// Restore tab/mode from URL query if present
+(function restoreFromUrl() {{
+  const p = new URLSearchParams(window.location.search);
+  const t = p.get("tab");
+  const m = p.get("mode");
+  if (m && ["values","diff","lengths","colors","subs"].includes(m)) {{
+    activeMode = m;
+    document.querySelectorAll("#modeBtns .ctrl").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+  }}
+  if (t && ["part1","part3","part2","revdup"].includes(t)) {{
+    switchTab(t);
+    return;
+  }}
+  renderMatrix();
+}})();
 renderPart2();
 renderRevDup();
 </script>
