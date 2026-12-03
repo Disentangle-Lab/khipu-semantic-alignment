@@ -1,0 +1,22 @@
+color_code,description,darkness_tier,family,n_pendants,n_broken,broken_pct,median_length_cm,unknotted_pct,intact_unknotted_pct
+KB,dark brown,4,B,1868,705,37.741,30.5,47.752,31.728
+NB,strong yellowish brown,3,B,717,269,37.517,32.0,31.66,21.652
+HB,grayish brown,4,B,598,155,25.92,36.0,40.468,34.537
+LG,light greenish gray,2,M,214,47,21.963,36.0,28.037,25.15
+BY,light grayish yellowish brown,2,B,215,46,21.395,36.0,25.581,14.201
+MB,moderate brown,3,B,5321,1104,20.748,32.5,31.949,25.871
+AB,light brown,2,B,6475,1274,19.676,34.0,23.598,17.497
+CB,dark grayish brown,4,B,288,53,18.403,37.0,36.458,28.936
+LB,deep yellowish brown,3,B,1073,178,16.589,30.0,43.336,36.983
+GG,grayish green,3,G,892,141,15.807,36.0,26.121,22.503
+DB,deep brown,4,B,721,96,13.315,37.5,29.542,29.28
+BB,dark yellowish brown,4,B,299,38,12.709,27.5,55.184,55.172
+W,white,1,A,10764,1355,12.588,36.0,32.284,30.28
+BG,grayish blue,3,H,327,39,11.927,35.0,24.771,19.444
+B,moderate yellowish brown,3,B,2007,222,11.061,37.0,29.945,27.003
+BS,strong brown,3,B,203,20,9.852,33.0,59.606,59.016
+RL,light reddish brown,2,B,316,31,9.81,37.5,25.316,23.86
+LK,black,5,Z,526,48,9.125,61.0,7.605,5.021
+RB,moderate reddish brown,3,B,497,44,8.853,34.75,15.694,12.804
+YB,light yellowish brown,2,B,1600,109,6.812,29.75,36.75,35.748
+YG,dark grayish green,4,G,224,10,4.464,44.5,14.732,15.421
