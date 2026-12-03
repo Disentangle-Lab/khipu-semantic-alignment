@@ -1,0 +1,10 @@
+master_okr,master_inv,master_mnum_kfg,master_prov,master_len_nz,query_okr,query_inv,query_mnum_kfg,query_prov,query_len_nz,sw_score,exact_rare,exact_all,n_aligned,exact_pct,pearson_r,orient,master_span,rare_containment,kfg_staging_linked
+KH0192,UR1175,VA42518,Pachacamac,185,KH0470,UR233,VA63038(B),Huacho,90,226,36,74,89,83.1,0.8805,fwd,0-88,0.867,False
+KH0503,UR267A,13092,Incahuasi,75,KH0491,UR255,9228-13,Incahuasi,62,164,46,47,54,87.0,0.9374,fwd,0-72,0.93,False
+KH0192,UR1175,VA42518,Pachacamac,185,KH0469,UR232,VA63038(A),Huacho,76,106,18,51,69,73.9,0.9832,fwd,110-183,0.677,False
+KH0514,UR275,13836-2014,Incahuasi,107,KH0502,UR266,13829,Incahuasi,90,97,43,47,69,68.1,0.7393,fwd,0-103,0.628,False
+KH0305,UR068,2,Unknown,51,KH0301,UR064,#3 Tex 641 Rt 639,Huaquerones,47,86,8,40,46,87.0,0.753,fwd,0-48,0.571,False
+KH0285,UR053C,ATE 3517,Unknown,60,KH0284,UR053B,ATE 3517,Unknown,36,76,20,21,23,91.3,0.9585,fwd,9-42,0.818,False
+KH0140,AS125,VA42610,Marquez,15,KH0483,UR247,VA 42610,Pachacamac,15,69,13,15,15,100.0,1.0,fwd,0-14,1.0,False
+KH0304,UR067,s/n,Huaquerones,19,KH0303,UR066,4a,Huaquerones,18,49,7,16,16,100.0,1.0,fwd,0-16,1.0,True
+KH0492,UR256,9228-13,Incahuasi,98,KH0504,UR267B,13092,Incahuasi,93,44,14,20,23,87.0,0.6518,fwd,67-96,0.695,False

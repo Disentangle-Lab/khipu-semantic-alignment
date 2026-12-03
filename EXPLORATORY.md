@@ -79,3 +79,16 @@ Testing the heritage-science mechanism of **Milillo et al. (2023)** (*Heritage* 
   - **Subsidiaries (`L ≥ 2`, `124` khipus):** `74 / 98` non-zero khipus (**mean `Δ = +17.93 pp`**, `Z = +6.33`, `r_rb = +0.737`, **`p = 2.44e-10`**).
   - **Fiber & cataloger robustness:** Strong in cotton (`CN`, `117` khipus: `+16.91 pp`, `p = 1.43e-09`; only `9` mixed camelid khipus have `≥ 3` cords per side), and positive across **`9 / 9`** catalogers with `≥ 5` khipus (`6 / 9` individually `p < 0.05`).
 - **Material-censoring bias in `val = 0`:** Across all `219` paired khipus, dark cords (`T4–T5`) show a **`+11.60 pp`** excess of unknotted (`val = 0`) cords (`p = 3.18e-09`), which **collapses to `+2.45 pp` (median `0.00 pp`, `p = 0.076`, n.s.)** when restricted to intact cords (`TERMINATION != 'B'`). For `KB` vs. `W`/`AB`, the excess drops by two-thirds (`+23.95 pp`, `p = 1.55e-12` → `+8.16 pp`, `p = 1.07e-03`), separating chemical knot-loss censoring from genuine unknotted `KB` divider usage.
+
+---
+
+## 5. Phase 2E — Unrestricted-Lag Gap-Tolerant Subsequence & Split-Ledger Hub Sweep (`src/phase2e_subsequence_and_split_ledger_sweep.py`)
+
+In Phase 2C, restricting the lag sweep to `[-10, +10]` without gaps surfaced `KH0192 Part 1 ↔ KH0470` blindly at `#1`, whereas `KH0192 Part 3 ↔ KH0469` (offset `~+110` non-zero cords) required targeted lot inspection. Phase 2E removes the lag cap using **band-clustered seed-and-extend + Smith–Waterman local alignment** across all `357` OKR v2.1.0 khipus with `≥ 8` non-zero pendants and `≥ 5` rare values (`799` band-clustered candidate pairs; cross-referenced against Ashok Khosla's 711-khipu KFG staging CSV; [`results/phase2e_unrestricted_subsequence_sweep.csv`](results/phase2e_unrestricted_subsequence_sweep.csv), [`results/phase2e_split_ledger_hubs.csv`](results/phase2e_split_ledger_hubs.csv), [`results/phase2e_additive_2to1_candidates.csv`](results/phase2e_additive_2to1_candidates.csv)):
+
+- **Only `9` high-confidence pairs survive corpus-wide (`r ≥ 0.55`, `exact_rare ≥ 7`, `exact_pct ≥ 40%`), with zero false positives:**
+  - **`#1`:** `KH0192` (`VA 42518`) ↔ `KH0470` (`VA 63038(B)`): `SW = 226`, `36` rare matches, `74/89` (`83.1%`), `r = 0.8805`, span `[0–88]` (Berlin Triptych Part 1).
+  - **`#3`:** **`KH0192` (`VA 42518`) ↔ `KH0469` (`VA 63038(A)`)**: `SW = 106`, `18` rare matches, `51/69` (`73.9%`), **`r = 0.9832`**, span **`[110–183]`** — **now recovered blindly without targeted lot inspection**.
+  - The remaining 7 hits are established museum/site controls: `#2` Incahuasi `UR267A↔UR255` (`SW=164`), `#4` Incahuasi `UR275↔UR266` (`SW=97`), `#5` Puruchuco `UR068↔UR064` (`SW=86`), `#6` Puruchuco/Ate `UR053C↔UR053B` (`ATE 3517`, `SW=76`, `r=0.9585`), `#7` duplicate `AS125↔UR247` (`SW=69`, `100%`), `#8` duplicate `UR067↔UR066` (`SW=49`, `100%`), and `#9` Incahuasi `UR256↔UR267B` (`SW=44`).
+- **Unique multi-source split-ledger hub in OKR v2.1.0:** Scanning all `9` high-confidence hits for any master khipu aligned to `≥ 2` disjoint source spans (`≤ 20%` span overlap) yields **exactly `1` hub across all `619` OKR khipus**: the **Berlin Triptych** (`KH0192` ← `KH0470 [0–88]` + `KH0469 [110–183]`).
+- **2-to-1 cluster-sum additive master search (`A + B ≈ C` within museum, `r ≥ 0.90`, `≥ 4` exact cluster sums):** `0` candidates found in OKR v2.1.0.
