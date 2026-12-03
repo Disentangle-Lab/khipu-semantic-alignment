@@ -1,0 +1,6 @@
+attach_pos_bin,n_subs,broken_pct,median_length_cm,knotted_pct,intact_knotted_pct,median_nonzero_val
+0.0-1.0 cm (very proximal),5742,18.913,28.5,71.526,79.854,4.0
+1.0-3.0 cm (proximal),1963,24.3,28.0,70.352,78.6,5.0
+3.0-6.0 cm (upper-mid),1299,23.557,23.0,78.137,89.93,8.0
+6.0-10.0 cm (mid),1274,18.053,21.5,83.673,91.954,3.0
+>10.0 cm (distal),3078,17.576,22.0,62.151,65.589,3.0

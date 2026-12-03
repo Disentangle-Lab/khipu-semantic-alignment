@@ -1,0 +1,5 @@
+contrast,n_khipus,n_nonzero_brk,n_prox_less_broken,n_prox_more_broken,mean_delta_broken_pp,median_delta_broken_pp,wilcoxon_z_broken,r_rb_broken,p_broken,mean_delta_length_cm,p_length,mean_delta_knotted_pp,p_knotted,mean_delta_nz_val,median_delta_nz_val,p_nz_val
+Fixed threshold: Proximal (<=3 cm) vs Distal (>3 cm),109,83,51,32,-3.24,0.0,-2.15,-0.2717,0.03157361643298354,6.266,4.221034278310112e-10,-0.39,0.7882424086017283,-0.8,1.0,0.002705416477910693
+Strict cocoon: Very Proximal (<=2 cm) vs Distal (>6 cm),65,47,27,20,-1.796,0.0,-0.73,-0.1223,0.46528067224882264,8.718,1.1304772193416608e-07,0.528,0.7338144687418353,60.653,2.0,0.0028089655220520523
+Relative height: Proximal (<=15% parent len) vs Distal (>15%),122,97,57,40,-2.715,0.0,-1.824,-0.2133,0.06810535586286115,6.721,7.501684534593696e-13,2.27,0.22980049969504943,82.247,1.0,1.0473881346931305e-05
+Intact parents only: Proximal (<=3 cm) vs Distal (>3 cm),95,67,40,27,-1.894,0.0,-1.315,-0.1848,0.18852852556244964,6.479,3.742472766500928e-08,-1.198,0.918257002733504,36.854,1.0,0.0015554565391345699

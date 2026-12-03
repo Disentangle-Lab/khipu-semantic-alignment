@@ -92,3 +92,13 @@ In Phase 2C, restricting the lag sweep to `[-10, +10]` without gaps surfaced `KH
   - The remaining 7 hits are established museum/site controls: `#2` Incahuasi `UR267A↔UR255` (`SW=164`), `#4` Incahuasi `UR275↔UR266` (`SW=97`), `#5` Puruchuco `UR068↔UR064` (`SW=86`), `#6` Puruchuco/Ate `UR053C↔UR053B` (`ATE 3517`, `SW=76`, `r=0.9585`), `#7` duplicate `AS125↔UR247` (`SW=69`, `100%`), `#8` duplicate `UR067↔UR066` (`SW=49`, `100%`), and `#9` Incahuasi `UR256↔UR267B` (`SW=44`).
 - **Unique multi-source split-ledger hub in OKR v2.1.0:** Scanning all `9` high-confidence hits for any master khipu aligned to `≥ 2` disjoint source spans (`≤ 20%` span overlap) yields **exactly `1` hub across all `619` OKR khipus**: the **Berlin Triptych** (`KH0192` ← `KH0470 [0–88]` + `KH0469 [110–183]`).
 - **2-to-1 cluster-sum additive master search (`A + B ≈ C` within museum, `r ≥ 0.90`, `≥ 4` exact cluster sums):** `0` candidates found in OKR v2.1.0.
+
+---
+
+## 6. Phase 2F — Primary-Cord "Cocoon" & Subsidiary Attachment-Height Audit (`src/phase2f_cocoon_attach_pos_audit.py`)
+
+Testing **FitzPatrick's (2025)** primary-cord "cocoon" protection and high-attachment hypothesis across all `13,356` level-2 subsidiaries with valid `ATTACH_POS` and `TERMINATION` across `402` OKR v2.1.0 khipus ([`results/phase2f_attach_pos_bins.csv`](results/phase2f_attach_pos_bins.csv), [`results/phase2f_within_khipu_cocoon_tests.csv`](results/phase2f_within_khipu_cocoon_tests.csv)):
+
+- **Extreme proximal clustering:** Exactly `50%` of all OKR subsidiaries attach within **`≤ 2.0 cm`** of the primary cord (`p25 = 0.5 cm`, `43.0%` within `0.0–1.0 cm`).
+- **Length & numeric magnitude gradient (strong within-khipu effect, reinforcing `R5`):** Using relative height (`≤ 15%` vs. `> 15%` of parent length, `122` khipus), proximal subsidiaries are **`+6.72 cm` longer** (`Z = +7.17`, `r_rb = +0.757`, **`p = 7.50e-13`**; partly geometric) and carry **significantly larger non-zero values** (`Z = +4.41`, `r_rb = +0.577`, **`p = 1.05e-05`**, `n = 77` khipus; intact parents `≤ 3 cm` vs. `> 3 cm`: `Z = +3.16`, `p = 1.56e-03`).
+- **Breakage protection (`TERMINATION = 'B'`): modest and secondary to dye chemistry:** Proximal (`≤ 3 cm`) vs. distal (`> 3 cm`) subsidiaries show a mild breakage reduction (`mean Δ = -3.24 pp`, `51` vs. `32` khipus, `p = 0.032`, `n = 109`), which attenuates under relative-height control (`-2.71 pp`, `p = 0.068`) and on intact parents (`-1.89 pp`, `p = 0.189`). Thus, dark-dye chemistry (Phase 2D: `+16–27 pp`, `p = 6.87e-14`) dominates differential breakage by nearly an order of magnitude over attachment height (`~2–3 pp`).
