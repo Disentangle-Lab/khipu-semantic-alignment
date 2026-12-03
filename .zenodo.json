@@ -45,6 +45,11 @@
       "identifier": "https://github.com/Disentangle-Lab/khipu-okr-kfg-concordance",
       "relation": "references",
       "resource_type": "software"
+    },
+    {
+      "identifier": "10.26188/25661322",
+      "relation": "references",
+      "resource_type": "dataset"
     }
   ]
 }
