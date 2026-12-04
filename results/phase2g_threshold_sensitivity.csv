@@ -1,0 +1,10 @@
+setting,min_exact_rare,min_exact_pct,min_pearson_r,n_hits,paris_lima_kept,berlin_p1_kept,berlin_p3_kept
+"baseline (erare>=7, epct>=40, r>=0.55)",7,40.0,0.55,18,True,True,True
+erare>=6,6,40.0,0.55,19,True,True,True
+erare>=8,8,40.0,0.55,14,True,True,True
+epct>=35,7,35.0,0.55,18,True,True,True
+epct>=45,7,45.0,0.55,18,True,True,True
+r>=0.50,7,40.0,0.5,18,True,True,True
+r>=0.60,7,40.0,0.6,18,True,True,True
+"strict (erare>=8, epct>=45, r>=0.60)",8,45.0,0.6,14,True,True,True
+"relaxed (erare>=6, epct>=35, r>=0.50)",6,35.0,0.5,19,True,True,True
