@@ -57,5 +57,5 @@
     }
   },
   "elapsed_seconds": 7377.3,
-  "site_relation_rule": "normalized Puruchuco/Purucucho/Huaquerones -> intra_site"
+  "site_relation_rule": "mutually exclusive with same_museum_num taking priority (#8, #10); normalized Puruchuco/Purucucho/Huaquerones -> intra_site"
 }
