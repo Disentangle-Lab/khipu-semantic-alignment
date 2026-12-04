@@ -1,0 +1,18 @@
+master_kfg,master_mnum,master_prov,master_kfg_only,query_kfg,query_mnum,query_prov,query_kfg_only,involves_kfg_only,sw_score,exact_rare,exact_all,n_aligned,exact_pct,pearson_r,orient,master_span
+KH0097,71.1930.19.470,Unknown,False,KH0586,MNAAHP 29934,Unknown,False,False,431,95,122,143,85.3,0.9284,fwd,0-151
+KH0192,VA42518,Pachacamac,False,KH0470,VA63038(B),Huacho,False,False,226,36,74,89,83.1,0.9794,fwd,0-88
+KH0503,13092,Incahuasi,False,KH0491,9228-13,Incahuasi,False,False,157,45,46,57,80.7,0.9523,fwd,0-72
+KH0305,2,Unknown,False,CM009,unnumbered,Purucucho,True,True,122,12,47,50,94.0,1.0,fwd,0-50
+KH0049,MNAAHP3550,Costa Sur,False,KH0362,1938.45.0228,Nazca,False,False,101,21,25,31,80.6,0.9999,fwd,66-96
+KH0192,VA42518,Pachacamac,False,KH0469,VA63038(A),Huacho,False,False,99,17,50,69,72.5,0.9291,fwd,110-183
+KH0305,2,Unknown,False,KH0301,#3 Tex 641 Rt 639,Huaquerones,False,False,93,9,41,46,89.1,1.0,fwd,0-48
+KH0121,VA66834,Marquez,False,KH0473,VA66834,Unknown,False,False,85,11,26,26,100.0,1.0,rev,0-25
+CM009,unnumbered,Purucucho,True,KH0301,#3 Tex 641 Rt 639,Huaquerones,False,True,77,7,38,46,82.6,1.0,fwd,0-47
+KH0285,ATE 3517,Unknown,False,KH0284,ATE 3517,Unknown,False,False,76,20,21,23,91.3,0.9585,fwd,10-43
+KH0303,4a,Huaquerones,False,KH0304,s/n,Huaquerones,False,False,53,7,17,17,100.0,1.0,fwd,0-17
+KH0450,VA42513,Pachacamac,False,KH0689,IVc.366.03,Eduard Gaffron,True,True,47,7,13,13,100.0,1.0,rev,148-160
+KH0450,VA42513,Pachacamac,False,KH0690,IVc.366.03,Eduard Gaffron,True,True,46,10,11,13,84.6,0.9991,rev,112-125
+KH0492,9228-13,Incahuasi,False,KH0504,13092,Incahuasi,False,False,44,14,20,23,87.0,0.9538,fwd,68-97
+KH0147,VA42510,Pachacamac,False,KH0682,IVc.366.03,Eduard Gaffron,True,True,36,8,8,9,88.9,0.9917,rev,115-123
+KH0147,VA42510,Pachacamac,False,KH0689,IVc.366.03,Eduard Gaffron,True,True,35,7,8,8,100.0,1.0,fwd,0-7
+KH0699,P.85.6,Likely near Lima,True,KH0516,13834-2014,Incahuasi,False,True,25,11,11,16,68.8,0.7528,rev,133-156

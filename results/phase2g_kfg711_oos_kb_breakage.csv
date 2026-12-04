@@ -1,0 +1,6 @@
+subset,n_kb_pendants,kb_broken_pct,n_w_pendants,w_broken_pct,paired_khipus,paired_kb_gt_light,paired_nonzero,mean_delta_broken_pp,wilcoxon_p
+KFG-only OOS (disjoint from OKR),121,26.45,2109,15.98,7,4,7,10.57,0.6120898800892568
+Full KFG 711 (all),927,47.68,16943,13.76,77,58,72,31.81,4.0668834590176556e-10
+KFG-only OOS Cotton (PrimaryCord CN),89,28.09,1267,17.76,4,2,4,-1.1,nan
+Full KFG 711 Cotton (PrimaryCord CN),734,51.63,9813,16.32,62,46,57,32.54,1.576570326798088e-08
+Full KFG 711 Camelid (PrimaryCord CL/A/L/W),36,25.0,526,19.01,2,2,2,7.5,nan
