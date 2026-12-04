@@ -1,0 +1,17 @@
+test,n_cords,n_clusters,estimate,ci_or_detail,stat,p_value
+WildBoot_All_L1,36990,598,+24.35 pp,"[+18.94, +29.73] pp",+8.85,0.0004998
+WildBoot_Cotton_CN,19849,279,+21.73 pp,"[+15.92, +27.57] pp",+7.15,0.0004998
+WildBoot_Camelid_CL,751,17,+4.60 pp,"[-1.43, +10.50] pp",+1.27,0.5502
+Dedup_Excl_9_Pairs,36398,589,+23.65 pp,SE=2.71 pp,+8.72,1.000e-300
+Excl_KH0469_KH0470,36739,596,+23.47 pp,SE=2.68 pp,+8.76,1.000e-300
+MH_All_L1,18150,173,OR=5.25,"[4.57, 6.03]",+23.54,1.000e-300
+MH_Dedup_L1,17768,168,OR=5.01,"[4.35, 5.76]",+22.55,1.000e-300
+MH_Cotton_CN,12718,111,OR=5.03,"[4.25, 5.95]",+18.86,1.000e-300
+MH_Camelid_CL,223,4,OR=1.70,"[0.61, 4.67]",+1.02,3.078e-01
+CLogit_KhipuFE_All,32499,420,OR=6.16,"[4.49, 8.44]",+11.31,1.000e-300
+CLogit_KhipuFE_Dedup,31907,411,OR=5.78,"[4.26, 7.83]",+11.32,1.000e-300
+CLogit_KhipuFE_Cotton,17968,214,OR=5.71,"[4.04, 8.07]",+9.86,1.000e-300
+Sensitivity_LOKO_min_max,36990,197,+23.47 to +25.21 pp,drop_min_kid=1000508,,max_p=1.00e-300
+Sensitivity_LOSO_min_max,36990,40,+19.90 to +29.66 pp,drop_min=Pachacamac,,max_p=6.84e-14
+Excl_Cataloger_tania,36990,0,+23.43 pp,SE=2.84 pp,+8.24,2.220e-16
+Sensitivity_LOCO_min_max,36990,9,+17.60 to +29.50 pp,drop_min=gurton,,max_p=4.71e-10
