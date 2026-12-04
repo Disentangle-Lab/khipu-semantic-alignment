@@ -24,9 +24,9 @@
   "observed_canonical_hits": 18,
   "observed_independent_families": 12,
   "site_relation_counts": {
-    "unknown_provenance": 3,
-    "inter_site": 9,
-    "intra_site": 4,
+    "unknown_provenance": 1,
+    "inter_site": 8,
+    "intra_site": 7,
     "same_museum_num": 2
   },
   "null_summary": {
@@ -56,5 +56,6 @@
       "est_fdr_weak_sw_lt_80": 0.1005
     }
   },
-  "elapsed_seconds": 7377.3
+  "elapsed_seconds": 7377.3,
+  "site_relation_rule": "normalized Puruchuco/Purucucho/Huaquerones -> intra_site"
 }

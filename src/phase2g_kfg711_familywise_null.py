@@ -161,7 +161,7 @@ def load_kfg_711_sequences(data_dir: Path, cache_path: Path):
     if cache_path.exists():
         with cache_path.open("rb") as f:
             cached = pickle.load(f)
-        if cached.get("version") == 3:
+        if cached.get("version") == 4:
             ex = cached["exclusions"]
             print(
                 f"Loaded {len(cached['k_nz'])} of {ex['total_workbooks']} eligible KFG khipus from cache "
@@ -230,7 +230,7 @@ def load_kfg_711_sequences(data_dir: Path, cache_path: Path):
                             rows.append([cells.get(i, "") for i in range(max_c + 1)])
                     return rows
 
-                meta = {"museum_num": "", "museum_name": "", "provenance": "Unknown", "aliases": ""}
+                meta = {"museum_num": "", "museum_name": "", "museum_city": "", "provenance": "Unknown", "aliases": ""}
                 for r in read_sheet("Khipu"):
                     s = r[0] if r else ""
                     if ":" in s:
@@ -240,6 +240,8 @@ def load_kfg_711_sequences(data_dir: Path, cache_path: Path):
                             meta["museum_num"] = v.strip()
                         elif kl == "museum name":
                             meta["museum_name"] = v.strip()
+                        elif kl == "museum city/state":
+                            meta["museum_city"] = v.strip()
                         elif kl == "provenance":
                             meta["provenance"] = v.strip() or "Unknown"
                         elif kl == "aliases":
@@ -339,7 +341,7 @@ def load_kfg_711_sequences(data_dir: Path, cache_path: Path):
     with cache_path.open("wb") as f:
         pickle.dump(
             {
-                "version": 3,
+                "version": 4,
                 "k_nz": k_nz,
                 "k_blocks": k_blocks,
                 "k_meta": k_meta,
@@ -641,15 +643,31 @@ def connected_components(hits):
     return comps
 
 
+def normalize_site(meta: dict) -> str:
+    """Normalize provenance/site aliases (e.g., Puruchuco/Purucucho/Huaquerones -> puruchuco_huaquerones)."""
+    prov = (meta.get("provenance") or "").strip().lower()
+    mcity = (meta.get("museum_city") or "").strip().lower()
+    mname = (meta.get("museum_name") or "").strip().lower()
+    # Puruchuco & Huaquerones belong to the same Puruchuco archive complex
+    puru_tokens = ("puruchuco", "purucucho", "huaquerones")
+    if any(t in prov for t in puru_tokens):
+        return "puruchuco_huaquerones"
+    if (not prov or prov == "unknown") and (any(t in mcity for t in puru_tokens) or "puruchuco" in mname):
+        return "puruchuco_huaquerones"
+    if not prov or prov == "unknown":
+        return "unknown"
+    return prov
+
+
 def classify_site_relation(ka, kb, k_meta):
-    pa = k_meta.get(ka, {}).get("provenance", "Unknown")
-    pb = k_meta.get(kb, {}).get("provenance", "Unknown")
-    ma = k_meta.get(ka, {}).get("museum_num", "")
-    mb = k_meta.get(kb, {}).get("museum_num", "")
-    if ma and mb and ma == mb:
+    ma = (k_meta.get(ka, {}).get("museum_num") or "").strip()
+    mb = (k_meta.get(kb, {}).get("museum_num") or "").strip()
+    if ma and mb and ma.lower() == mb.lower() and ma.lower() not in ("unnumbered", "s/n"):
         return "same_museum_num"
-    if pa != "Unknown" and pb != "Unknown":
-        return "intra_site" if pa.lower() == pb.lower() else "inter_site"
+    sa = normalize_site(k_meta.get(ka, {}))
+    sb = normalize_site(k_meta.get(kb, {}))
+    if sa != "unknown" and sb != "unknown":
+        return "intra_site" if sa == sb else "inter_site"
     return "unknown_provenance"
 
 

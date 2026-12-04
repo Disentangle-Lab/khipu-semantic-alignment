@@ -2,12 +2,12 @@ rank,khipu_a,mnum_a,prov_a,khipu_b,mnum_b,prov_b,site_relation,family_component,
 1,KH0097,71.1930.19.470,Unknown,KH0586,MNAAHP 29934,Unknown,unknown_provenance,F03(2),431,95,122,143,85.3,0.9284,fwd
 2,KH0192,VA42518,Pachacamac,KH0470,VA63038(B),Huacho,inter_site,F06(3),226,36,74,89,83.1,0.9794,fwd
 3,KH0503,13092,Incahuasi,KH0491,9228-13,Incahuasi,intra_site,F09(2),157,45,46,57,80.7,0.9523,fwd
-4,KH0305,2,Unknown,CM009,unnumbered,Purucucho,unknown_provenance,F01(3),122,12,47,50,94.0,1.0,fwd
+4,KH0305,2,Unknown,CM009,unnumbered,Purucucho,intra_site,F01(3),122,12,47,50,94.0,1.0,fwd
 5,KH0049,MNAAHP3550,Costa Sur,KH0362,1938.45.0228,Nazca,inter_site,F02(2),101,21,25,31,80.6,0.9999,fwd
 6,KH0192,VA42518,Pachacamac,KH0469,VA63038(A),Huacho,inter_site,F06(3),99,17,50,69,72.5,0.9291,fwd
-7,KH0305,2,Unknown,KH0301,#3 Tex 641 Rt 639,Huaquerones,unknown_provenance,F01(3),93,9,41,46,89.1,1.0,fwd
+7,KH0305,2,Unknown,KH0301,#3 Tex 641 Rt 639,Huaquerones,intra_site,F01(3),93,9,41,46,89.1,1.0,fwd
 8,KH0473,VA66834,Unknown,KH0121,VA66834,Marquez,same_museum_num,F04(2),85,11,26,26,100.0,1.0,rev
-9,CM009,unnumbered,Purucucho,KH0301,#3 Tex 641 Rt 639,Huaquerones,inter_site,F01(3),77,7,38,46,82.6,1.0,fwd
+9,CM009,unnumbered,Purucucho,KH0301,#3 Tex 641 Rt 639,Huaquerones,intra_site,F01(3),77,7,38,46,82.6,1.0,fwd
 10,KH0285,ATE 3517,Unknown,KH0284,ATE 3517,Unknown,same_museum_num,F07(2),76,20,21,23,91.3,0.9585,fwd
 11,KH0514,13836-2014,Incahuasi,KH0502,13829,Incahuasi,intra_site,F11(2),75,39,44,70,62.9,0.8372,fwd
 12,KH0304,s/n,Huaquerones,KH0303,4a,Huaquerones,intra_site,F08(2),53,7,17,17,100.0,1.0,fwd
