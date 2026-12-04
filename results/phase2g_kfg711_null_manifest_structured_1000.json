@@ -1,0 +1,60 @@
+{
+  "script": "src/phase2g_kfg711_familywise_null.py",
+  "git_commit": "8b2ea296c8821b7d14ee0e7722af3c3541f1b17f",
+  "timestamp_utc": "2026-12-04T10:19:29Z",
+  "python_version": "3.14.7",
+  "numpy_version": "2.5.4",
+  "base_seed": 20261204,
+  "modes": [
+    "structured"
+  ],
+  "n_reps_per_mode": 1000,
+  "workers": 8,
+  "cache_file": ".cache_kfg711_blocks_v3.pkl",
+  "cache_sha256": "3119a0a2d304e28cd5701b67df98547a5046c0ac70f7a5e05840972779243da1",
+  "exclusions": {
+    "total_workbooks": 711,
+    "eligible_khipus": 405,
+    "excl_len_lt_8": 140,
+    "excl_len_gt_600": 0,
+    "excl_rare_lt_5": 166,
+    "excl_parse_fail": 0,
+    "parse_failure_details": []
+  },
+  "observed_canonical_hits": 18,
+  "observed_independent_families": 12,
+  "site_relation_counts": {
+    "unknown_provenance": 3,
+    "inter_site": 9,
+    "intra_site": 4,
+    "same_museum_num": 2
+  },
+  "null_summary": {
+    "structured": {
+      "n_reps": 1000,
+      "max_sw_all": {
+        "median": 29.0,
+        "p95": 66.0,
+        "p99": 82.00999999999999,
+        "max": 94
+      },
+      "max_sw_filtered": {
+        "median": 26.0,
+        "p95": 57.0,
+        "p99": 66.0,
+        "max": 76
+      },
+      "n_hits_filtered_max": 5,
+      "mean_FP_pairs": 1.005,
+      "corpus_k_ge_obs": 0,
+      "corpus_p_upper": 0.001,
+      "corpus_ci95": [
+        0.0,
+        0.00368
+      ],
+      "est_fdr_all_18": 0.0558,
+      "est_fdr_weak_sw_lt_80": 0.1005
+    }
+  },
+  "elapsed_seconds": 7377.3
+}
