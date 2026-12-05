@@ -7,3 +7,5 @@ data/textos_andinos_raw/
 data/*.zip
 .pytest_cache/
 .DS_Store
+
+paper/paper_a_paired_and_kb.tex
