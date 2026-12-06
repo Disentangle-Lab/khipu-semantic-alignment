@@ -75,3 +75,4 @@ uv run python -m src.p0_audits_and_power
 - **Code (`src/`, `tests/`, `scripts/`):** Apache License 2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)).
 - **Derived tables, figures & manuscript:** CC-BY-4.0 ([`DATA_LICENSE.md`](DATA_LICENSE.md); see explicit separate notices for `data/upstream/` and `data/colonial_schemas/*.json`).
 - **Citation:** See [`CITATION.cff`](CITATION.cff) (GitHub *"Cite this repository"* button).
+- **Author:** Maria Contreras (Disentangle Lab · ORCID: [0009-0003-0749-4971](https://orcid.org/0009-0003-0749-4971)).
