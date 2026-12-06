@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this code, protocol, or derived tables, please cite this repository."
 type: software
 title: "Pre-Specified Archive Invariance, Candidate Subsidiary Regularities, and Putative Split-Ledger Links in Inka Khipus"
-version: "1.0.8"
-date-released: "2026-12-03"
+version: "1.0.9"
+date-released: "2026-12-04"
 authors:
   - family-names: "Contreras"
     given-names: "Maria"
@@ -22,23 +22,30 @@ keywords:
   - "quipu"
   - "Andean archaeology"
   - "computational archaeology"
+  - "paired khipus"
+  - "Smith-Waterman alignment"
+  - "dark-brown dye breakage"
   - "subsidiary cords"
-  - "pre-specification"
   - "Open Khipu Repository"
   - "Khipu Field Guide"
 abstract: >-
-  Reproducible code, internal pre-specification protocol, deviation log, and
-  derived datasets for a two-phase study of Inka khipus across OKR v2.1.0
-  (n = 611) and disjoint KFG-only Excel workbooks (n = 36). Phase 1 reports
-  internally pre-specified inter-archive invariance controlling for column count
-  and sample size (primary modal color match and OKR numeric rank plus JSD
-  robustness), explicit tabular outlier accounting (21/86), and a null result
-  (0/30 BH-FDR) against five highland Textos Andinos schemas calibrated with
-  FDR and nominal power plus proxy controls. Phase 2 (exploratory) documents
-  five candidate hierarchical regularities of subsidiary cords evaluated at the
-  khipu level (including a vertical spacing dose-response contrast and blind KFG
-  out-of-sample replication), regional archive variation across eight sites, and
-  a descriptive 611 x 611 rare-number sweep (538 filtered pairs) surfacing a
-  putative three-khipu Berlin split-ledger link (VA 42518 <-> VA 63038 b /
-  VA 63038(B)) and a putative reversed physical duplicate (VA 24370(B) <->
-  VA 66834), both pending museum verification.
+  Reproducible code, internal pre-specification protocol, SHA-256 workbook
+  manifest, regression tests, and derived datasets for an exploratory and
+  pre-specified computational study of Inka khipus across OKR v2.1.0 (619
+  specimens) and KFG (711 staging workbooks, written 2026-09-08). Release
+  v1.0.9 includes: (1) an order-invariant, unrestricted-lag Smith-Waterman
+  sweep over 405 eligible KFG khipus (9,114 pairs) calibrated against N = 1,000
+  structured column-and-block null corpora (18 canonical hits in 12 families;
+  P(n_hits >= 18) <= 0.0010), recovering the published Lima-Goteborg pair
+  (KH0049/AS038 <-> KH0362/UR122) and surfacing two novel non-duplicate-suspect
+  candidate families (p_FWER <= 0.0010): a three-piece Berlin set
+  (KH0192/VA 42518 <-> KH0470/VA 63038(B) + KH0469/VA 63038(A), with 21/21
+  unknotted KB dividers) and a Paris-Lima pair (KH0097/AS084, Quai Branly
+  71.1930.19.470 <-> KH0586/HP055, MNAAHP 29934; SW = 431; 129/140 = 92.1%
+  intact-in-both match, 130/140 = 92.9% after verifying an apparent printed
+  decimal-register typo on p114); and (2) multivariable khipu fixed-effects
+  models (n = 36,990 pendants across 598 non-singleton OKR khipus; wild cluster
+  bootstrap B = 2,000, p_WCB <= 0.0005; khipu-FE logit OR = 6.16; exact
+  Mantel-Haenszel OR = 5.25) documenting a +24.35 pp breakage excess on dark-
+  brown (KB) cords concentrated in cotton (+21.73 pp), alongside a null
+  subsidiary attachment-height effect (-0.48 pp, p = 0.897).
