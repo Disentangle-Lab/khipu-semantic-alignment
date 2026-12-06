@@ -1127,7 +1127,7 @@ def render_html(data: dict) -> str:
     Data derived from the Open Khipu Repository (OKR v2.1.0, <a href="https://doi.org/10.5281/zenodo.18025748" target="_blank" rel="noopener">DOI 10.5281/zenodo.18025748</a>)
     and Khipu Field Guide Excel workbooks (pinned commit <code>167b8df</code>) ·
     Literature cross-check: K. Thompson <em>Khipu Bibliography</em> (<a href="https://doi.org/10.26188/25661322" target="_blank" rel="noopener">DOI 10.26188/25661322</a>) ·
-    Code MIT, Derived Visuals CC-BY-4.0 ·
+    Code Apache-2.0, Derived Visuals CC-BY-4.0 ·
     <a href="https://github.com/Disentangle-Lab/khipu-semantic-alignment/releases/tag/v1.0.3" target="_blank" rel="noopener">Disentangle-Lab/khipu-semantic-alignment (v1.0.3)</a>
   </footer>
 </div>

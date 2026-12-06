@@ -7,7 +7,7 @@ name = "khipu-semantic-alignment"
 version = "1.0.1"
 description = "Pre-Specified Archive Invariance, Candidate Subsidiary Regularities, and Putative Split-Ledger Links in Inka Khipus"
 readme = "README.md"
-license = { text = "MIT" }
+license = "Apache-2.0"
 requires-python = ">=3.12"
 authors = [
     { name = "Maria Contreras" },

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this code, protocol, or derived tables, please cite this repository."
 type: software
 title: "Pre-Specified Archive Invariance, Candidate Subsidiary Regularities, and Putative Split-Ledger Links in Inka Khipus"
-version: "1.0.9"
-date-released: "2026-12-04"
+version: "1.0.10"
+date-released: "2026-12-06"
 authors:
   - family-names: "Contreras"
     given-names: "Maria"

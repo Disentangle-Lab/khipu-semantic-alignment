@@ -6,9 +6,9 @@ Unless otherwise noted below, derived CSV tables (`results/`), publication figur
 
 https://creativecommons.org/licenses/by/4.0/
 
-Software code authored in this repository (`src/`, `tests/`, `scripts/`) is licensed separately under the **MIT License** (see [`LICENSE`](LICENSE)).
+Software code authored in this repository (`src/`, `tests/`, `scripts/`) is licensed separately under the **Apache License 2.0** (see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE)).
 
-> **Zenodo archive note:** Because Zenodo metadata supports only a single record-level license field (`CC-BY-4.0`), please consult this file and [`LICENSE`](LICENSE) for per-directory terms: code (`src/`, `tests/`, `scripts/`) is MIT-licensed, `data/upstream/` inherits its upstream companion-repository licenses (MIT, documented in Section 2), and `data/colonial_schemas/*.json` are **excluded** from the CC-BY-4.0 grant (Section 3).
+> **Zenodo archive note:** Because Zenodo metadata supports only a single record-level license field (`Apache-2.0`), please consult this file, [`LICENSE`](LICENSE), and [`NOTICE`](NOTICE) for per-directory terms: code (`src/`, `tests/`, `scripts/`) is licensed under Apache-2.0, repository-authored derived CSVs/figures/documentation are CC-BY-4.0, `data/upstream/` snapshots retain their original snapshot licenses (documented in Section 2), and `data/colonial_schemas/*.json` are **excluded** from the CC-BY-4.0 grant (Section 3).
 
 ---
 
